@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://knu7jursaowi"]
+
+[ext_resource type="Script" uid="uid://5g147cbfw7x3" path="res://container.gd" id="1_lti8b"]
+
+[node name="Control" type="Control" unique_id=1886460161]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Container" type="Container" parent="." unique_id=464598060]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("1_lti8b")
+
+[node name="Menu" type="Label" parent="." unique_id=339395054]
+layout_mode = 0
+offset_right = 699.0
+offset_bottom = 531.0
+text = "MENU"
+horizontal_alignment = 1
+vertical_alignment = 1

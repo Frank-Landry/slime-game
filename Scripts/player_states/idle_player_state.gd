@@ -15,6 +15,8 @@ func pre_update(player: Player) -> void:
 
 	elif Input.is_action_just_pressed("ui_accept"):
 		player.change_state_to(PlayerStates.JUMP)
+	#elif Input.is_action_pressed("open_player_menu"):
+		#player.change_state_to(PlayerStates.MENU)
 
 
 func update(player: Player, _delta: float) -> void:

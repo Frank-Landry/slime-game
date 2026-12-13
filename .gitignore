@@ -2,3 +2,7 @@
 .godot/
 /android/
 .DS_Store
+.gdbkp2/*
+.godotbkp/*
+Meshes/*
+addons/godot-git-plugin/*

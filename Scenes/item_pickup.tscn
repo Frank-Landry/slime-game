@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b4jp65f88kxm1"]
+
+[ext_resource type="Script" uid="uid://b512andakbl60" path="res://Scenes/item_pickup.gd" id="1_bbo16"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mcbw2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bbo16"]
+
+[node name="Area3D" type="Area3D" unique_id=147332203]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_bbo16")
+hold_time = null
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1436934420]
+shape = SubResource("SphereShape3D_mcbw2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=777879547]
+mesh = SubResource("BoxMesh_bbo16")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1189939924]

@@ -1,14 +1,23 @@
-[gd_scene load_steps=13 format=3 uid="uid://djj5tluhy01s2"]
+[gd_scene format=3 uid="uid://djj5tluhy01s2"]
 
+[ext_resource type="PackedScene" uid="uid://b4jp65f88kxm1" path="res://Scenes/item_pickup.tscn" id="1_jwunu"]
 [ext_resource type="PackedScene" uid="uid://e1qhtm5mgnv1" path="res://Scenes/player.tscn" id="1_r48yj"]
+[ext_resource type="Resource" uid="uid://xm73x1kjqqjf" path="res://items/knife.tres" id="2_1tr1b"]
 [ext_resource type="PackedScene" uid="uid://dkauu8pjt3tye" path="res://Meshes/test_level.glb" id="2_r48yj"]
 [ext_resource type="AudioStream" uid="uid://cqx4awqmdqmdy" path="res://Audio/Music/temple.mp3" id="3_5ogh5"]
 [ext_resource type="Script" uid="uid://be70ew7f8txvw" path="res://Scripts/worldsound.gd" id="3_rk01k"]
+[ext_resource type="Script" uid="uid://dsxjs38eekael" path="res://Scenes/player_map_indicator.gd" id="3_y71vl"]
+[ext_resource type="Resource" uid="uid://dxcbnbj5d1b81" path="res://Scenes/player_inventory.tres" id="4_1tr1b"]
 [ext_resource type="AudioStream" uid="uid://dumwxp382v2lw" path="res://Audio/Footsteps/stone_step_sounds.tres" id="4_o3wvq"]
 [ext_resource type="AudioStream" uid="uid://mnsdlpk3pywb" path="res://Audio/Footsteps/wood_step_sounds.tres" id="5_o3wvq"]
 [ext_resource type="AudioStream" uid="uid://dhx3atyxkwu03" path="res://Audio/Footsteps/snow_step_sounds.tres" id="6_7pwkw"]
 [ext_resource type="AudioStream" uid="uid://bsr0elaxx1htx" path="res://Audio/Footsteps/dirt_step_sounds.tres" id="7_5bn4p"]
 [ext_resource type="AudioStream" uid="uid://byqto3dds404c" path="res://Audio/Footsteps/grass_step_sounds.tres" id="8_qmsyr"]
+[ext_resource type="Script" uid="uid://ccajnp8bxa872" path="res://Scripts/ui/ui.gd" id="10_5bn4p"]
+[ext_resource type="Script" uid="uid://bt34bxeeppck" path="res://Scripts/ui/playermenu.gd" id="11_qmsyr"]
+[ext_resource type="Script" uid="uid://bg4xjo85mfw1i" path="res://Scenes/top_ui.gd" id="14_vp7ys"]
+[ext_resource type="PackedScene" uid="uid://5eiuv8i0ta4d" path="res://Scenes/inventory_interface.tscn" id="15_ss8vn"]
+[ext_resource type="Script" uid="uid://bn87wehufswye" path="res://Scenes/map_camera.gd" id="15_w5kog"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bk35t"]
 sky_top_color = Color(0.19221, 0.513821, 0.80146, 1)
@@ -25,64 +34,464 @@ sky = SubResource("Sky_3bxa3")
 tonemap_mode = 2
 glow_enabled = true
 
-[node name="Node3D" type="Node3D"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y71vl"]
+albedo_color = Color(0.94666165, 0.16685444, 0.30358654, 1)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[sub_resource type="SphereMesh" id="SphereMesh_vp7ys"]
+material = SubResource("StandardMaterial3D_y71vl")
+
+[node name="Node3D" type="Node3D" unique_id=2016049122]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1159229781]
 environment = SubResource("Environment_r48yj")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="Area3D" parent="WorldEnvironment" unique_id=147332203 instance=ExtResource("1_jwunu")]
+item_data = ExtResource("2_1tr1b")
+hold_time = 1.5
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=802122355]
 transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Player" parent="." instance=ExtResource("1_r48yj")]
+[node name="PlayerMapIndicator" type="MeshInstance3D" parent="." unique_id=2067188037]
+layers = 2
+mesh = SubResource("SphereMesh_vp7ys")
+script = ExtResource("3_y71vl")
+
+[node name="Player" parent="." unique_id=1335442040 groups=["player"] instance=ExtResource("1_r48yj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.86137, 0)
+inventory_data = ExtResource("4_1tr1b")
 
-[node name="Skeleton3D" parent="Player/Mesh/HeroRig_export" index="0"]
-bones/0/position = Vector3(-0.0057723, 1.07782, 0.104732)
-bones/1/rotation = Quaternion(0.759026, 0.0579158, -0.0487191, 0.646646)
-bones/2/rotation = Quaternion(-0.924475, -0.132968, 0.00276797, 0.357293)
-bones/3/rotation = Quaternion(0.836625, -0.00228063, 0.070073, 0.543271)
-bones/4/rotation = Quaternion(-0.138046, -0.0193072, 0.0248144, 0.989927)
-bones/5/rotation = Quaternion(-0.769213, 0.0380038, -0.0151641, 0.637681)
-bones/6/rotation = Quaternion(0.294487, 0.00401051, -0.0246653, 0.955329)
-bones/7/rotation = Quaternion(-0.2784, -0.115369, 0.0244791, 0.953197)
-bones/8/rotation = Quaternion(0.943309, 0.00070624, -0.0358519, -0.329972)
-bones/10/rotation = Quaternion(-0.880813, 0.0330378, 0.0177365, 0.471977)
-bones/11/rotation = Quaternion(0.910845, 0.354922, -0.196287, 0.0765722)
-bones/12/rotation = Quaternion(-0.555228, 0.00590394, -0.0444435, 0.830489)
-bones/13/rotation = Quaternion(-0.132119, -0.244624, 0.288358, 0.916272)
-bones/18/rotation = Quaternion(-3.20659e-07, -0.120011, -2.08386e-06, 0.992773)
-bones/20/rotation = Quaternion(0.895439, -0.405811, 0.0901159, -0.159331)
-bones/21/rotation = Quaternion(-0.297188, -0.00678613, 0.0237887, 0.954499)
-bones/22/rotation = Quaternion(-0.259124, 0.280869, -0.0420158, 0.923148)
-bones/28/rotation = Quaternion(-4.64421e-07, 0.187588, 2.10798e-06, 0.982248)
+[node name="Camera3D" parent="Player/CameraRig" parent_id_path=PackedInt32Array(1335442040, 149843448) index="0" unique_id=47451154]
+cull_mask = 1048573
 
-[node name="test_level" parent="." instance=ExtResource("2_r48yj")]
+[node name="Skeleton3D" parent="Player/Mesh/HeroRig_export" parent_id_path=PackedInt32Array(1335442040, 446915909, 1563918603) index="0" unique_id=1006128654]
+bones/0/position = Vector3(0.0088321315, 1.0941252, -0.010445155)
+bones/1/rotation = Quaternion(0.72837466, 0.0010257233, 0.00300663, 0.6851718)
+bones/2/rotation = Quaternion(-0.8091499, -0.10321489, -0.06325126, 0.57499784)
+bones/3/rotation = Quaternion(0.3299252, -0.003961237, 0.027633483, 0.9435943)
+bones/4/rotation = Quaternion(-0.18963088, -0.009412624, 0.08735247, 0.9779167)
+bones/5/rotation = Quaternion(-0.8038196, 0.10486189, 0.065499224, 0.58188295)
+bones/6/rotation = Quaternion(0.31443033, 0.0039835433, -0.02633566, 0.94890684)
+bones/7/rotation = Quaternion(-0.18080212, 0.01218223, -0.09779423, 0.9785697)
+bones/8/rotation = Quaternion(0.99374706, -0.006300921, -0.00038451116, -0.11147664)
+bones/10/rotation = Quaternion(-0.75280046, 0.010769504, 0.005764538, 0.65813535)
+bones/11/rotation = Quaternion(0.9806042, 0.18175244, 0.032150682, -0.06593767)
+bones/12/rotation = Quaternion(-0.35948867, 0.006630194, -0.028775204, 0.93268216)
+bones/13/rotation = Quaternion(-0.04709059, -0.12059528, 0.22070114, 0.96671104)
+bones/18/rotation = Quaternion(-1.19103305e-07, -0.03488574, -2.1310714e-06, 0.9993913)
+bones/20/rotation = Quaternion(0.97609776, -0.2056778, -0.020601152, -0.06712254)
+bones/21/rotation = Quaternion(-0.356275, -0.0066397237, 0.028518502, 0.93392223)
+bones/22/rotation = Quaternion(-0.030037696, -0.068949215, -0.09513164, 0.99261963)
+bones/28/rotation = Quaternion(2.6806114e-07, -0.14142913, 2.1666394e-06, 0.98994845)
 
-[node name="StaticBody3D" parent="test_level/level" index="0"]
+[node name="test_level" parent="." unique_id=648053764 instance=ExtResource("2_r48yj")]
+
+[node name="StaticBody3D" parent="test_level/level" parent_id_path=PackedInt32Array(648053764, 2129670929) index="0" unique_id=220752248]
 script = ExtResource("3_rk01k")
 footstep_sounds = ExtResource("4_o3wvq")
 
-[node name="StaticBody3D" parent="test_level/wood" index="0"]
+[node name="StaticBody3D" parent="test_level/wood" parent_id_path=PackedInt32Array(648053764, 1990127289) index="0" unique_id=784059543]
 script = ExtResource("3_rk01k")
 footstep_sounds = ExtResource("5_o3wvq")
 
-[node name="StaticBody3D" parent="test_level/snow" index="0"]
+[node name="StaticBody3D" parent="test_level/snow" parent_id_path=PackedInt32Array(648053764, 1878355176) index="0" unique_id=2106762086]
 script = ExtResource("3_rk01k")
 footstep_sounds = ExtResource("6_7pwkw")
 
-[node name="StaticBody3D" parent="test_level/grass" index="0"]
+[node name="StaticBody3D" parent="test_level/grass" parent_id_path=PackedInt32Array(648053764, 1358598454) index="0" unique_id=2077601395]
 script = ExtResource("3_rk01k")
 footstep_sounds = ExtResource("7_5bn4p")
 
-[node name="StaticBody3D" parent="test_level/dirt" index="0"]
+[node name="StaticBody3D" parent="test_level/dirt" parent_id_path=PackedInt32Array(648053764, 1937363338) index="0" unique_id=1914606942]
 script = ExtResource("3_rk01k")
 footstep_sounds = ExtResource("8_qmsyr")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=274206254]
 stream = ExtResource("3_5ogh5")
 autoplay = true
 bus = &"Music"
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=351897566]
+script = ExtResource("14_vp7ys")
+
+[node name="MainMenu" type="Control" parent="UI" unique_id=1550151478]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("10_5bn4p")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/MainMenu" unique_id=244862476]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 80.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Start" type="Button" parent="UI/MainMenu/VBoxContainer" unique_id=1734105249]
+layout_mode = 2
+text = "START"
+
+[node name="Options" type="Button" parent="UI/MainMenu/VBoxContainer" unique_id=1144321130]
+layout_mode = 2
+text = "OPTIONS"
+
+[node name="Quit" type="Button" parent="UI/MainMenu/VBoxContainer" unique_id=1557333409]
+layout_mode = 2
+text = "QUIT"
+
+[node name="PlayerMenu" type="Control" parent="UI" unique_id=1559006484]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("11_qmsyr")
+
+[node name="TabContainer" type="TabContainer" parent="UI/PlayerMenu" unique_id=1513628640]
+layout_mode = 1
+offset_right = 1920.0
+offset_bottom = 1080.0
+current_tab = 0
+
+[node name="Stats" type="PanelContainer" parent="UI/PlayerMenu/TabContainer" unique_id=1015486519]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="StatsMenu" type="Panel" parent="UI/PlayerMenu/TabContainer/Stats" unique_id=83911994]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PlayerMenu/TabContainer/Stats/StatsMenu" unique_id=1659802435]
+layout_mode = 1
+offset_right = 300.0
+offset_bottom = 300.0
+alignment = 1
+
+[node name="Health" type="RichTextLabel" parent="UI/PlayerMenu/TabContainer/Stats/StatsMenu/VBoxContainer" unique_id=1946680646]
+layout_mode = 2
+bbcode_enabled = true
+text = "Health"
+fit_content = true
+autowrap_mode = 2
+
+[node name="Stamina" type="RichTextLabel" parent="UI/PlayerMenu/TabContainer/Stats/StatsMenu/VBoxContainer" unique_id=532409494]
+layout_mode = 2
+bbcode_enabled = true
+text = "Stamina"
+fit_content = true
+autowrap_mode = 2
+
+[node name="Experience" type="RichTextLabel" parent="UI/PlayerMenu/TabContainer/Stats/StatsMenu/VBoxContainer" unique_id=1020688509]
+layout_mode = 2
+bbcode_enabled = true
+text = "Experience"
+fit_content = true
+autowrap_mode = 2
+
+[node name="Armor" type="PanelContainer" parent="UI/PlayerMenu/TabContainer" unique_id=2094616734]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Weapons" type="PanelContainer" parent="UI/PlayerMenu/TabContainer" unique_id=456193381]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Skills" type="PanelContainer" parent="UI/PlayerMenu/TabContainer" unique_id=1043724393]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="GridContainer" type="GridContainer" parent="UI/PlayerMenu/TabContainer/Skills" unique_id=237557336]
+custom_minimum_size = Vector2(64, 64)
+layout_direction = 2
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 5
+columns = 8
+
+[node name="Skill" type="Node2D" parent="UI/PlayerMenu/TabContainer/Skills/GridContainer" unique_id=1569146512]
+
+[node name="ColorRect" type="ColorRect" parent="UI/PlayerMenu/TabContainer/Skills/GridContainer/Skill" unique_id=1528554803]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.9771847, 0.24525163, 0.43653706, 1)
+
+[node name="Skill2" type="Node2D" parent="UI/PlayerMenu/TabContainer/Skills/GridContainer" unique_id=1581671537]
+
+[node name="ColorRect" type="ColorRect" parent="UI/PlayerMenu/TabContainer/Skills/GridContainer/Skill2" unique_id=1536422660]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.9771847, 0.24525163, 0.43653706, 1)
+
+[node name="Skill3" type="Node2D" parent="UI/PlayerMenu/TabContainer/Skills/GridContainer" unique_id=705111158]
+
+[node name="ColorRect" type="ColorRect" parent="UI/PlayerMenu/TabContainer/Skills/GridContainer/Skill3" unique_id=1486966733]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.9771847, 0.24525163, 0.43653706, 1)
+
+[node name="Skill4" type="Node2D" parent="UI/PlayerMenu/TabContainer/Skills/GridContainer" unique_id=627089751]
+
+[node name="ColorRect" type="ColorRect" parent="UI/PlayerMenu/TabContainer/Skills/GridContainer/Skill4" unique_id=121259679]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.9771847, 0.24525163, 0.43653706, 1)
+
+[node name="Map" type="PanelContainer" parent="UI/PlayerMenu/TabContainer" unique_id=1932961609]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/PlayerMenu/TabContainer/Map" unique_id=2084367829]
+layout_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="UI/PlayerMenu/TabContainer/Map/MarginContainer" unique_id=1573567006]
+layout_mode = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="UI/PlayerMenu/TabContainer/Map/MarginContainer/SubViewportContainer" unique_id=1075151226]
+size = Vector2i(40, 40)
+
+[node name="Camera3D" type="Camera3D" parent="UI/PlayerMenu/TabContainer/Map/MarginContainer/SubViewportContainer/SubViewport" unique_id=389725235 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 10, 0)
+cull_mask = 3
+projection = 1
+size = 40.518
+script = ExtResource("15_w5kog")
+player = NodePath("../../../../../../../../Player")
+
+[node name="Inventory" parent="UI/PlayerMenu/TabContainer" unique_id=1499151222 instance=ExtResource("15_ss8vn")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 5
+
+[node name="Settings" type="PanelContainer" parent="UI/PlayerMenu/TabContainer" unique_id=604719978]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 6
+
+[node name="SettingsMenu" type="Panel" parent="UI/PlayerMenu/TabContainer/Settings" unique_id=871808368]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PlayerMenu/TabContainer/Settings/SettingsMenu" unique_id=1547600839]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.5
+offset_top = -20.0
+offset_right = 43.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Exit" type="Button" parent="UI/PlayerMenu/TabContainer/Settings/SettingsMenu/VBoxContainer" unique_id=79217322]
+layout_mode = 2
+text = "Exit Game
+"
+
+[node name="SkillBar" type="Control" parent="UI" unique_id=1746565559]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/SkillBar" unique_id=696026972]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 892.0
+offset_top = 976.0
+offset_right = 988.0
+offset_bottom = 1040.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/SkillBar/MarginContainer" unique_id=158557465]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SkillSlot" type="TextureButton" parent="UI/SkillBar/MarginContainer/HBoxContainer" unique_id=995143153]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+tooltip_text = "Skill Slot 1"
+
+[node name="ColorRect" type="ColorRect" parent="UI/SkillBar/MarginContainer/HBoxContainer/SkillSlot" unique_id=877346828]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.21882673, 0.21882673, 0.21882673, 1)
+
+[node name="SkillSlot2" type="TextureButton" parent="UI/SkillBar/MarginContainer/HBoxContainer" unique_id=461016949]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/SkillBar/MarginContainer/HBoxContainer/SkillSlot2" unique_id=2083012205]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.21882673, 0.21882673, 0.21882673, 1)
+
+[node name="SkillSlot3" type="TextureButton" parent="UI/SkillBar/MarginContainer/HBoxContainer" unique_id=112059315]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/SkillBar/MarginContainer/HBoxContainer/SkillSlot3" unique_id=2047578933]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.21882673, 0.21882673, 0.21882673, 1)
+
+[node name="SkillSlot4" type="TextureButton" parent="UI/SkillBar/MarginContainer/HBoxContainer" unique_id=1632341448]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/SkillBar/MarginContainer/HBoxContainer/SkillSlot4" unique_id=299605965]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.21882673, 0.21882673, 0.21882673, 1)
+
+[node name="SkillSlot5" type="TextureButton" parent="UI/SkillBar/MarginContainer/HBoxContainer" unique_id=516433163]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/SkillBar/MarginContainer/HBoxContainer/SkillSlot5" unique_id=458667744]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.21882673, 0.21882673, 0.21882673, 1)
+
+[node name="SkillSlot6" type="TextureButton" parent="UI/SkillBar/MarginContainer/HBoxContainer" unique_id=33168455]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/SkillBar/MarginContainer/HBoxContainer/SkillSlot6" unique_id=487500045]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.21882673, 0.21882673, 0.21882673, 1)
+
+[node name="SkillSlot7" type="TextureButton" parent="UI/SkillBar/MarginContainer/HBoxContainer" unique_id=1343200054]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/SkillBar/MarginContainer/HBoxContainer/SkillSlot7" unique_id=62184847]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.21882673, 0.21882673, 0.21882673, 1)
+
+[node name="SkillSlot8" type="TextureButton" parent="UI/SkillBar/MarginContainer/HBoxContainer" unique_id=1882387455]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/SkillBar/MarginContainer/HBoxContainer/SkillSlot8" unique_id=1991594712]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.21882673, 0.21882673, 0.21882673, 1)
+
+[node name="HUD" type="Control" parent="UI" unique_id=1068064572]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HealthBar" type="Control" parent="UI/HUD" unique_id=1789038264]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/HUD/HealthBar" unique_id=1133113510]
+custom_minimum_size = Vector2(64, 64)
+layout_direction = 2
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="UI/HUD/HealthBar/MarginContainer" unique_id=482039143]
+layout_mode = 2
+tooltip_text = "Health"
+color = Color(0.18719459, 0.5275109, 0.18138805, 1)
+
+[node name="ManaBar" type="Control" parent="UI/HUD" unique_id=571320556]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/HUD/ManaBar" unique_id=632688886]
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -32.0
+offset_right = 64.0
+offset_bottom = 32.0
+grow_vertical = 2
+theme_override_constants/margin_top = 150
+
+[node name="ColorRect" type="ColorRect" parent="UI/HUD/ManaBar/MarginContainer" unique_id=1201182830]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+tooltip_text = "Mana"
+color = Color(0.005559872, 0.5943822, 0.9963977, 1)
+
+[connection signal="pressed" from="UI/MainMenu/VBoxContainer/Start" to="UI/MainMenu" method="_on_start_pressed"]
+[connection signal="pressed" from="UI/MainMenu/VBoxContainer/Options" to="UI/MainMenu" method="_on_options_pressed"]
+[connection signal="pressed" from="UI/MainMenu/VBoxContainer/Quit" to="UI/MainMenu" method="_on_quit_pressed"]
+[connection signal="tab_changed" from="UI/PlayerMenu/TabContainer" to="UI/PlayerMenu" method="_on_tab_container_tab_changed"]
+[connection signal="pressed" from="UI/PlayerMenu/TabContainer/Settings/SettingsMenu/VBoxContainer/Exit" to="Player" method="_on_exit_pressed"]
+[connection signal="pressed" from="UI/PlayerMenu/TabContainer/Settings/SettingsMenu/VBoxContainer/Exit" to="UI/PlayerMenu" method="_on_exit_pressed"]
 
 [editable path="Player"]
 [editable path="Player/Mesh"]

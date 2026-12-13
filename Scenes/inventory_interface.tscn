@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://5eiuv8i0ta4d"]
+
+[ext_resource type="Script" uid="uid://qsu5h6hcnaei" path="res://Scenes/inventory_interface.gd" id="1_i3fxd"]
+[ext_resource type="Resource" uid="uid://dxcbnbj5d1b81" path="res://Scenes/player_inventory.tres" id="2_bpilt"]
+
+[node name="Control" type="Control" unique_id=1499151222]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i3fxd")
+inventory_data = ExtResource("2_bpilt")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1564694615]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+columns = 5
