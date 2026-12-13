@@ -66,24 +66,24 @@ inventory_data = ExtResource("4_1tr1b")
 cull_mask = 1048573
 
 [node name="Skeleton3D" parent="Player/Mesh/HeroRig_export" parent_id_path=PackedInt32Array(1335442040, 446915909, 1563918603) index="0" unique_id=1006128654]
-bones/0/position = Vector3(0.0088321315, 1.0941252, -0.010445155)
-bones/1/rotation = Quaternion(0.72837466, 0.0010257233, 0.00300663, 0.6851718)
-bones/2/rotation = Quaternion(-0.8091499, -0.10321489, -0.06325126, 0.57499784)
-bones/3/rotation = Quaternion(0.3299252, -0.003961237, 0.027633483, 0.9435943)
-bones/4/rotation = Quaternion(-0.18963088, -0.009412624, 0.08735247, 0.9779167)
-bones/5/rotation = Quaternion(-0.8038196, 0.10486189, 0.065499224, 0.58188295)
-bones/6/rotation = Quaternion(0.31443033, 0.0039835433, -0.02633566, 0.94890684)
-bones/7/rotation = Quaternion(-0.18080212, 0.01218223, -0.09779423, 0.9785697)
-bones/8/rotation = Quaternion(0.99374706, -0.006300921, -0.00038451116, -0.11147664)
-bones/10/rotation = Quaternion(-0.75280046, 0.010769504, 0.005764538, 0.65813535)
-bones/11/rotation = Quaternion(0.9806042, 0.18175244, 0.032150682, -0.06593767)
-bones/12/rotation = Quaternion(-0.35948867, 0.006630194, -0.028775204, 0.93268216)
-bones/13/rotation = Quaternion(-0.04709059, -0.12059528, 0.22070114, 0.96671104)
-bones/18/rotation = Quaternion(-1.19103305e-07, -0.03488574, -2.1310714e-06, 0.9993913)
-bones/20/rotation = Quaternion(0.97609776, -0.2056778, -0.020601152, -0.06712254)
-bones/21/rotation = Quaternion(-0.356275, -0.0066397237, 0.028518502, 0.93392223)
-bones/22/rotation = Quaternion(-0.030037696, -0.068949215, -0.09513164, 0.99261963)
-bones/28/rotation = Quaternion(2.6806114e-07, -0.14142913, 2.1666394e-06, 0.98994845)
+bones/0/position = Vector3(0.0062115244, 1.0983574, -0.012727146)
+bones/1/rotation = Quaternion(0.7283737, 0.0015132044, 0.0035299025, 0.6851693)
+bones/2/rotation = Quaternion(-0.80571085, -0.1039527, -0.063829586, 0.57961166)
+bones/3/rotation = Quaternion(0.3155283, -0.003982, 0.026427642, 0.9485398)
+bones/4/rotation = Quaternion(-0.180389, -0.010466451, 0.088946566, 0.9795095)
+bones/5/rotation = Quaternion(-0.8012473, 0.103429876, 0.061869718, 0.58606935)
+bones/6/rotation = Quaternion(0.30198917, 0.0040005865, -0.025293639, 0.9529674)
+bones/7/rotation = Quaternion(-0.17299809, 0.012846697, -0.09587352, 0.9801607)
+bones/8/rotation = Quaternion(0.9942902, -0.007575625, -0.0004287187, -0.10644057)
+bones/10/rotation = Quaternion(-0.7473926, 0.0176912, 0.011644278, 0.664045)
+bones/11/rotation = Quaternion(0.98060155, 0.18126085, 0.034171674, -0.066314675)
+bones/12/rotation = Quaternion(-0.37149233, 0.006596458, -0.029736167, 0.92793626)
+bones/13/rotation = Quaternion(-0.04734233, -0.122846365, 0.22150974, 0.96623033)
+bones/18/rotation = Quaternion(-1.2293313e-07, -0.036954258, -2.1228695e-06, 0.99931705)
+bones/20/rotation = Quaternion(0.97493464, -0.20693666, -0.019576887, -0.07935073)
+bones/21/rotation = Quaternion(-0.3626963, -0.0066220183, 0.029032057, 0.9314316)
+bones/22/rotation = Quaternion(-0.030159794, -0.07095428, -0.099777274, 0.99201834)
+bones/28/rotation = Quaternion(2.5346893e-07, -0.143661, 2.1655394e-06, 0.98962706)
 
 [node name="test_level" parent="." unique_id=648053764 instance=ExtResource("2_r48yj")]
 
@@ -265,7 +265,9 @@ layout_mode = 2
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="UI/PlayerMenu/TabContainer/Map/MarginContainer/SubViewportContainer" unique_id=1075151226]
-size = Vector2i(40, 40)
+handle_input_locally = false
+size = Vector2i(2, 2)
+render_target_update_mode = 0
 
 [node name="Camera3D" type="Camera3D" parent="UI/PlayerMenu/TabContainer/Map/MarginContainer/SubViewportContainer/SubViewport" unique_id=389725235 node_paths=PackedStringArray("player")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 10, 0)
