@@ -40,6 +40,54 @@ albedo_color = Color(0.94666165, 0.16685444, 0.30358654, 1)
 [sub_resource type="SphereMesh" id="SphereMesh_vp7ys"]
 material = SubResource("StandardMaterial3D_y71vl")
 
+[sub_resource type="Gradient" id="Gradient_1tb08"]
+offsets = PackedFloat32Array(0, 0.96)
+colors = PackedColorArray(0.101960786, 0.101960786, 0.101960786, 1, 0.101960786, 0.101960786, 0.101960786, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vp7ys"]
+gradient = SubResource("Gradient_1tb08")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_vp7ys"]
+offsets = PackedFloat32Array(0, 0.96)
+colors = PackedColorArray(0.95686275, 0.15686275, 0.1764706, 1, 0.95686275, 0.15686275, 0.1764706, 0.007843138)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1tb08"]
+gradient = SubResource("Gradient_vp7ys")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_08nt8"]
+offsets = PackedFloat32Array(0, 0.96)
+colors = PackedColorArray(0.101960786, 0.101960786, 0.101960786, 1, 0.101960786, 0.101960786, 0.101960786, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rc81e"]
+gradient = SubResource("Gradient_08nt8")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_vpakw"]
+offsets = PackedFloat32Array(0, 0.96)
+colors = PackedColorArray(0.1254902, 0.5137255, 0.92156863, 1, 0.1254902, 0.5137255, 0.92156863, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eb5qc"]
+gradient = SubResource("Gradient_vpakw")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
 [node name="Node3D" type="Node3D" unique_id=2016049122]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1159229781]
@@ -66,24 +114,24 @@ inventory_data = ExtResource("4_1tr1b")
 cull_mask = 1048573
 
 [node name="Skeleton3D" parent="Player/Mesh/HeroRig_export" parent_id_path=PackedInt32Array(1335442040, 446915909, 1563918603) index="0" unique_id=1006128654]
-bones/0/position = Vector3(0.0062115244, 1.0983574, -0.012727146)
-bones/1/rotation = Quaternion(0.7283737, 0.0015132044, 0.0035299025, 0.6851693)
-bones/2/rotation = Quaternion(-0.80571085, -0.1039527, -0.063829586, 0.57961166)
-bones/3/rotation = Quaternion(0.3155283, -0.003982, 0.026427642, 0.9485398)
-bones/4/rotation = Quaternion(-0.180389, -0.010466451, 0.088946566, 0.9795095)
-bones/5/rotation = Quaternion(-0.8012473, 0.103429876, 0.061869718, 0.58606935)
-bones/6/rotation = Quaternion(0.30198917, 0.0040005865, -0.025293639, 0.9529674)
-bones/7/rotation = Quaternion(-0.17299809, 0.012846697, -0.09587352, 0.9801607)
-bones/8/rotation = Quaternion(0.9942902, -0.007575625, -0.0004287187, -0.10644057)
-bones/10/rotation = Quaternion(-0.7473926, 0.0176912, 0.011644278, 0.664045)
-bones/11/rotation = Quaternion(0.98060155, 0.18126085, 0.034171674, -0.066314675)
-bones/12/rotation = Quaternion(-0.37149233, 0.006596458, -0.029736167, 0.92793626)
-bones/13/rotation = Quaternion(-0.04734233, -0.122846365, 0.22150974, 0.96623033)
-bones/18/rotation = Quaternion(-1.2293313e-07, -0.036954258, -2.1228695e-06, 0.99931705)
-bones/20/rotation = Quaternion(0.97493464, -0.20693666, -0.019576887, -0.07935073)
-bones/21/rotation = Quaternion(-0.3626963, -0.0066220183, 0.029032057, 0.9314316)
-bones/22/rotation = Quaternion(-0.030159794, -0.07095428, -0.099777274, 0.99201834)
-bones/28/rotation = Quaternion(2.5346893e-07, -0.143661, 2.1655394e-06, 0.98962706)
+bones/0/position = Vector3(-0.017191486, 1.1067833, -0.015070276)
+bones/1/rotation = Quaternion(0.7283485, 0.0062375544, 0.008625044, 0.6851243)
+bones/2/rotation = Quaternion(-0.7928332, -0.113449745, -0.078789465, 0.5935797)
+bones/3/rotation = Quaternion(0.27347907, -0.0040368135, 0.022905722, 0.96159685)
+bones/4/rotation = Quaternion(-0.15502778, -0.014531837, 0.104039505, 0.9823091)
+bones/5/rotation = Quaternion(-0.7977871, 0.09280851, 0.040102202, 0.5944025)
+bones/6/rotation = Quaternion(0.28283545, 0.0040253494, -0.023689408, 0.9588675)
+bones/7/rotation = Quaternion(-0.1630525, 0.012284912, -0.08056985, 0.98324543)
+bones/8/rotation = Quaternion(0.99674237, -0.0033818353, -0.00011663629, -0.08058066)
+bones/10/rotation = Quaternion(-0.71134895, 0.08972641, 0.07180018, 0.69338065)
+bones/11/rotation = Quaternion(0.97999495, 0.18243739, 0.045420107, -0.06529697)
+bones/12/rotation = Quaternion(-0.39193675, 0.0065360544, -0.031372603, 0.9194339)
+bones/13/rotation = Quaternion(-0.047982156, -0.13347323, 0.21915385, 0.965326)
+bones/18/rotation = Quaternion(-1.2994141e-07, -0.047305852, -2.1033943e-06, 0.99888045)
+bones/20/rotation = Quaternion(0.9713367, -0.20902835, -0.022159487, -0.11100071)
+bones/21/rotation = Quaternion(-0.40709472, -0.006489474, 0.03258628, 0.9127815)
+bones/22/rotation = Quaternion(-0.012549406, 0.004518268, -0.09815535, 0.9950817)
+bones/28/rotation = Quaternion(7.4461184e-08, -0.06714311, 2.1782294e-06, 0.9977434)
 
 [node name="test_level" parent="." unique_id=648053764 instance=ExtResource("2_r48yj")]
 
@@ -154,7 +202,6 @@ layout_mode = 2
 text = "QUIT"
 
 [node name="PlayerMenu" type="Control" parent="UI" unique_id=1559006484]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -165,9 +212,10 @@ script = ExtResource("11_qmsyr")
 layout_mode = 1
 offset_right = 1920.0
 offset_bottom = 1080.0
-current_tab = 0
+current_tab = 3
 
 [node name="Stats" type="PanelContainer" parent="UI/PlayerMenu/TabContainer" unique_id=1015486519]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -212,7 +260,6 @@ layout_mode = 2
 metadata/_tab_index = 2
 
 [node name="Skills" type="PanelContainer" parent="UI/PlayerMenu/TabContainer" unique_id=1043724393]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 3
 
@@ -266,7 +313,7 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="UI/PlayerMenu/TabContainer/Map/MarginContainer/SubViewportContainer" unique_id=1075151226]
 handle_input_locally = false
-size = Vector2i(2, 2)
+size = Vector2i(1920, 1049)
 render_target_update_mode = 0
 
 [node name="Camera3D" type="Camera3D" parent="UI/PlayerMenu/TabContainer/Map/MarginContainer/SubViewportContainer/SubViewport" unique_id=389725235 node_paths=PackedStringArray("player")]
@@ -443,50 +490,56 @@ grow_vertical = 2
 color = Color(0.21882673, 0.21882673, 0.21882673, 1)
 
 [node name="HUD" type="Control" parent="UI" unique_id=1068064572]
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -128.0
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="HealthBar" type="Control" parent="UI/HUD" unique_id=1789038264]
+layout_mode = 1
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="MarginContainer" type="MarginContainer" parent="UI/HUD/HealthBar" unique_id=1133113510]
 custom_minimum_size = Vector2(64, 64)
-layout_direction = 2
-layout_mode = 1
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
 
-[node name="ColorRect" type="ColorRect" parent="UI/HUD/HealthBar/MarginContainer" unique_id=482039143]
+[node name="HealthTextureBar" type="TextureProgressBar" parent="UI/HUD/HealthBar/MarginContainer" unique_id=107712469]
+custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 tooltip_text = "Health"
-color = Color(0.18719459, 0.5275109, 0.18138805, 1)
+value = 100.0
+fill_mode = 3
+texture_under = SubResource("GradientTexture2D_vp7ys")
+texture_progress = SubResource("GradientTexture2D_1tb08")
 
-[node name="ManaBar" type="Control" parent="UI/HUD" unique_id=571320556]
+[node name="ManaBar" type="Control" parent="UI/HUD" unique_id=957333749]
+layout_mode = 1
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/HUD/ManaBar" unique_id=632688886]
-layout_direction = 2
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -32.0
-offset_right = 64.0
-offset_bottom = 32.0
-grow_vertical = 2
-theme_override_constants/margin_top = 150
-
-[node name="ColorRect" type="ColorRect" parent="UI/HUD/ManaBar/MarginContainer" unique_id=1201182830]
+[node name="MarginContainer" type="MarginContainer" parent="UI/HUD/ManaBar" unique_id=58530667]
 custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 1800
+
+[node name="ManaTextureBar" type="TextureProgressBar" parent="UI/HUD/ManaBar/MarginContainer" unique_id=1554152344]
 layout_mode = 2
-tooltip_text = "Mana"
-color = Color(0.005559872, 0.5943822, 0.9963977, 1)
+value = 100.0
+fill_mode = 3
+texture_under = SubResource("GradientTexture2D_rc81e")
+texture_progress = SubResource("GradientTexture2D_eb5qc")
 
 [connection signal="pressed" from="UI/MainMenu/VBoxContainer/Start" to="UI/MainMenu" method="_on_start_pressed"]
 [connection signal="pressed" from="UI/MainMenu/VBoxContainer/Options" to="UI/MainMenu" method="_on_options_pressed"]
