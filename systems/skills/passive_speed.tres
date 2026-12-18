@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://bfx3drfiwgeea"]
+
+[ext_resource type="Script" uid="uid://bl0ga50otc3yr" path="res://systems/skills/resources/skill_effect.gd" id="1_l4cyd"]
+[ext_resource type="Script" uid="uid://d2lj6uqaix7ml" path="res://systems/skills/stat_modifier.gd" id="2_rg6qq"]
+[ext_resource type="Script" uid="uid://l12vytx75xc5" path="res://systems/skills/resources/skill_data.gd" id="2_x2457"]
+[ext_resource type="Script" uid="uid://syy7mqvn7qtx" path="res://systems/skills/effects/effect_apply_modifier.gd" id="3_b2l6a"]
+
+[sub_resource type="Resource" id="Resource_vw8pk"]
+script = ExtResource("2_rg6qq")
+id = &"swiftness"
+phase = 2
+multiplier = 5.0
+metadata/_custom_type_script = "uid://d2lj6uqaix7ml"
+
+[sub_resource type="Resource" id="Resource_qsdju"]
+script = ExtResource("3_b2l6a")
+modifier = SubResource("Resource_vw8pk")
+metadata/_custom_type_script = "uid://syy7mqvn7qtx"
+
+[resource]
+script = ExtResource("2_x2457")
+display_name = "Swiftness"
+effects = Array[ExtResource("1_l4cyd")]([SubResource("Resource_qsdju")])
+metadata/_custom_type_script = "uid://l12vytx75xc5"

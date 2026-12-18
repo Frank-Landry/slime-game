@@ -10,9 +10,12 @@
 [ext_resource type="Resource" uid="uid://dxcbnbj5d1b81" path="res://Scenes/player_inventory.tres" id="4_1tr1b"]
 [ext_resource type="AudioStream" uid="uid://dumwxp382v2lw" path="res://Audio/Footsteps/stone_step_sounds.tres" id="4_o3wvq"]
 [ext_resource type="AudioStream" uid="uid://mnsdlpk3pywb" path="res://Audio/Footsteps/wood_step_sounds.tres" id="5_o3wvq"]
+[ext_resource type="Script" uid="uid://blfb4hqqysnqo" path="res://systems/skills/skill_manager.gd" id="6_1tb08"]
 [ext_resource type="AudioStream" uid="uid://dhx3atyxkwu03" path="res://Audio/Footsteps/snow_step_sounds.tres" id="6_7pwkw"]
 [ext_resource type="AudioStream" uid="uid://bsr0elaxx1htx" path="res://Audio/Footsteps/dirt_step_sounds.tres" id="7_5bn4p"]
+[ext_resource type="Script" uid="uid://l12vytx75xc5" path="res://systems/skills/resources/skill_data.gd" id="7_rc81e"]
 [ext_resource type="AudioStream" uid="uid://byqto3dds404c" path="res://Audio/Footsteps/grass_step_sounds.tres" id="8_qmsyr"]
+[ext_resource type="Resource" uid="uid://bfx3drfiwgeea" path="res://systems/skills/passive_speed.tres" id="8_vpakw"]
 [ext_resource type="Script" uid="uid://ccajnp8bxa872" path="res://Scripts/ui/ui.gd" id="10_5bn4p"]
 [ext_resource type="Script" uid="uid://bt34bxeeppck" path="res://Scripts/ui/playermenu.gd" id="11_qmsyr"]
 [ext_resource type="Script" uid="uid://bg4xjo85mfw1i" path="res://Scenes/top_ui.gd" id="14_vp7ys"]
@@ -40,6 +43,17 @@ albedo_color = Color(0.94666165, 0.16685444, 0.30358654, 1)
 [sub_resource type="SphereMesh" id="SphereMesh_vp7ys"]
 material = SubResource("StandardMaterial3D_y71vl")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vp7ys"]
+albedo_color = Color(0, 0.7882353, 0.23529412, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_1tb08"]
+material = SubResource("StandardMaterial3D_vp7ys")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vp7ys"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vp7ys"]
+radius = 4.314
+
 [sub_resource type="Gradient" id="Gradient_1tb08"]
 offsets = PackedFloat32Array(0, 0.96)
 colors = PackedColorArray(0.101960786, 0.101960786, 0.101960786, 1, 0.101960786, 0.101960786, 0.101960786, 0)
@@ -54,7 +68,7 @@ fill_to = Vector2(0.5, 0)
 
 [sub_resource type="Gradient" id="Gradient_vp7ys"]
 offsets = PackedFloat32Array(0, 0.96)
-colors = PackedColorArray(0.95686275, 0.15686275, 0.1764706, 1, 0.95686275, 0.15686275, 0.1764706, 0.007843138)
+colors = PackedColorArray(0.95686275, 0.15686275, 0.1764706, 1, 0.99215686, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_1tb08"]
 gradient = SubResource("Gradient_vp7ys")
@@ -114,26 +128,44 @@ inventory_data = ExtResource("4_1tr1b")
 cull_mask = 1048573
 
 [node name="Skeleton3D" parent="Player/Mesh/HeroRig_export" parent_id_path=PackedInt32Array(1335442040, 446915909, 1563918603) index="0" unique_id=1006128654]
-bones/0/position = Vector3(-0.017191486, 1.1067833, -0.015070276)
-bones/1/rotation = Quaternion(0.7283485, 0.0062375544, 0.008625044, 0.6851243)
-bones/2/rotation = Quaternion(-0.7928332, -0.113449745, -0.078789465, 0.5935797)
-bones/3/rotation = Quaternion(0.27347907, -0.0040368135, 0.022905722, 0.96159685)
-bones/4/rotation = Quaternion(-0.15502778, -0.014531837, 0.104039505, 0.9823091)
-bones/5/rotation = Quaternion(-0.7977871, 0.09280851, 0.040102202, 0.5944025)
-bones/6/rotation = Quaternion(0.28283545, 0.0040253494, -0.023689408, 0.9588675)
-bones/7/rotation = Quaternion(-0.1630525, 0.012284912, -0.08056985, 0.98324543)
-bones/8/rotation = Quaternion(0.99674237, -0.0033818353, -0.00011663629, -0.08058066)
-bones/10/rotation = Quaternion(-0.71134895, 0.08972641, 0.07180018, 0.69338065)
-bones/11/rotation = Quaternion(0.97999495, 0.18243739, 0.045420107, -0.06529697)
-bones/12/rotation = Quaternion(-0.39193675, 0.0065360544, -0.031372603, 0.9194339)
-bones/13/rotation = Quaternion(-0.047982156, -0.13347323, 0.21915385, 0.965326)
-bones/18/rotation = Quaternion(-1.2994141e-07, -0.047305852, -2.1033943e-06, 0.99888045)
-bones/20/rotation = Quaternion(0.9713367, -0.20902835, -0.022159487, -0.11100071)
-bones/21/rotation = Quaternion(-0.40709472, -0.006489474, 0.03258628, 0.9127815)
-bones/22/rotation = Quaternion(-0.012549406, 0.004518268, -0.09815535, 0.9950817)
-bones/28/rotation = Quaternion(7.4461184e-08, -0.06714311, 2.1782294e-06, 0.9977434)
+bones/0/position = Vector3(0.012788793, 1.0874763, -0.006841284)
+bones/1/rotation = Quaternion(0.7283752, 0.00034125583, 0.0022713088, 0.6851746)
+bones/2/rotation = Quaternion(-0.8140805, -0.10221163, -0.062470492, 0.5682634)
+bones/3/rotation = Quaternion(0.3511228, -0.003928767, 0.029408922, 0.93585926)
+bones/4/rotation = Quaternion(-0.20352963, -0.007856403, 0.0850417, 0.97533685)
+bones/5/rotation = Quaternion(-0.80754405, 0.1069165, 0.070940524, 0.5756814)
+bones/6/rotation = Quaternion(0.33304736, 0.003956592, -0.02789496, 0.9424891)
+bones/7/rotation = Quaternion(-0.19268095, 0.011094818, -0.100697406, 0.97601795)
+bones/8/rotation = Quaternion(0.99285054, -0.004228203, -0.00029787942, -0.11928926)
+bones/10/rotation = Quaternion(-0.76076734, 0.0009868905, -0.0025668028, 0.64901894)
+bones/11/rotation = Quaternion(0.9805748, 0.1826662, 0.029088162, -0.06526948)
+bones/12/rotation = Quaternion(-0.34006205, 0.006681998, -0.027220342, 0.9399852)
+bones/13/rotation = Quaternion(-0.04676645, -0.11712225, 0.2193575, 0.96745944)
+bones/18/rotation = Quaternion(-7.6458086e-08, -0.03166218, -2.142911e-06, 0.99949867)
+bones/20/rotation = Quaternion(0.9777119, -0.20371786, -0.022745194, -0.04539957)
+bones/21/rotation = Quaternion(-0.34743753, -0.006663349, 0.027811097, 0.937267)
+bones/22/rotation = Quaternion(-0.0264665, -0.05096795, -0.08044373, 0.9951033)
+bones/28/rotation = Quaternion(1.8424883e-07, -0.12256745, 2.155495e-06, 0.99246025)
+
+[node name="SkillManager" type="Node3D" parent="Player" unique_id=1429550239]
+script = ExtResource("6_1tb08")
+skills = Array[ExtResource("7_rc81e")]([ExtResource("8_vpakw")])
 
 [node name="test_level" parent="." unique_id=648053764 instance=ExtResource("2_r48yj")]
+
+[node name="portal" type="MeshInstance3D" parent="test_level" unique_id=429412782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4194908, -11.736981)
+mesh = SubResource("PrismMesh_1tb08")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="test_level/portal" unique_id=944583188]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="test_level/portal/StaticBody3D" unique_id=1895891249]
+shape = SubResource("BoxShape3D_vp7ys")
+
+[node name="Area3D" type="Area3D" parent="test_level/portal" unique_id=1585310166]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="test_level/portal/Area3D" unique_id=619605662]
+shape = SubResource("SphereShape3D_vp7ys")
 
 [node name="StaticBody3D" parent="test_level/level" parent_id_path=PackedInt32Array(648053764, 2129670929) index="0" unique_id=220752248]
 script = ExtResource("3_rk01k")
@@ -313,7 +345,7 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="UI/PlayerMenu/TabContainer/Map/MarginContainer/SubViewportContainer" unique_id=1075151226]
 handle_input_locally = false
-size = Vector2i(1920, 1049)
+size = Vector2i(2, 2)
 render_target_update_mode = 0
 
 [node name="Camera3D" type="Camera3D" parent="UI/PlayerMenu/TabContainer/Map/MarginContainer/SubViewportContainer/SubViewport" unique_id=389725235 node_paths=PackedStringArray("player")]
@@ -357,13 +389,24 @@ layout_mode = 2
 text = "Exit Game
 "
 
-[node name="SkillBar" type="Control" parent="UI" unique_id=1746565559]
+[node name="HUD" type="Control" parent="UI" unique_id=1068064572]
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -128.0
+grow_horizontal = 2
+grow_vertical = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/SkillBar" unique_id=696026972]
+[node name="SkillBar" type="Control" parent="UI/HUD" unique_id=1746565559]
+anchors_preset = 0
+offset_top = -930.0
+offset_right = 40.0
+offset_bottom = -890.0
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/HUD/SkillBar" unique_id=696026972]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -378,18 +421,18 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 4
+theme_override_constants/margin_bottom = 16
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/SkillBar/MarginContainer" unique_id=158557465]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/HUD/SkillBar/MarginContainer" unique_id=158557465]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="SkillSlot" type="TextureButton" parent="UI/SkillBar/MarginContainer/HBoxContainer" unique_id=995143153]
+[node name="SkillSlot" type="TextureButton" parent="UI/HUD/SkillBar/MarginContainer/HBoxContainer" unique_id=995143153]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 tooltip_text = "Skill Slot 1"
 
-[node name="ColorRect" type="ColorRect" parent="UI/SkillBar/MarginContainer/HBoxContainer/SkillSlot" unique_id=877346828]
+[node name="ColorRect" type="ColorRect" parent="UI/HUD/SkillBar/MarginContainer/HBoxContainer/SkillSlot" unique_id=877346828]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -398,11 +441,11 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.21882673, 0.21882673, 0.21882673, 1)
 
-[node name="SkillSlot2" type="TextureButton" parent="UI/SkillBar/MarginContainer/HBoxContainer" unique_id=461016949]
+[node name="SkillSlot2" type="TextureButton" parent="UI/HUD/SkillBar/MarginContainer/HBoxContainer" unique_id=461016949]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="UI/SkillBar/MarginContainer/HBoxContainer/SkillSlot2" unique_id=2083012205]
+[node name="ColorRect" type="ColorRect" parent="UI/HUD/SkillBar/MarginContainer/HBoxContainer/SkillSlot2" unique_id=2083012205]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -411,11 +454,11 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.21882673, 0.21882673, 0.21882673, 1)
 
-[node name="SkillSlot3" type="TextureButton" parent="UI/SkillBar/MarginContainer/HBoxContainer" unique_id=112059315]
+[node name="SkillSlot3" type="TextureButton" parent="UI/HUD/SkillBar/MarginContainer/HBoxContainer" unique_id=112059315]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="UI/SkillBar/MarginContainer/HBoxContainer/SkillSlot3" unique_id=2047578933]
+[node name="ColorRect" type="ColorRect" parent="UI/HUD/SkillBar/MarginContainer/HBoxContainer/SkillSlot3" unique_id=2047578933]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -424,11 +467,11 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.21882673, 0.21882673, 0.21882673, 1)
 
-[node name="SkillSlot4" type="TextureButton" parent="UI/SkillBar/MarginContainer/HBoxContainer" unique_id=1632341448]
+[node name="SkillSlot4" type="TextureButton" parent="UI/HUD/SkillBar/MarginContainer/HBoxContainer" unique_id=1632341448]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="UI/SkillBar/MarginContainer/HBoxContainer/SkillSlot4" unique_id=299605965]
+[node name="ColorRect" type="ColorRect" parent="UI/HUD/SkillBar/MarginContainer/HBoxContainer/SkillSlot4" unique_id=299605965]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -437,11 +480,11 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.21882673, 0.21882673, 0.21882673, 1)
 
-[node name="SkillSlot5" type="TextureButton" parent="UI/SkillBar/MarginContainer/HBoxContainer" unique_id=516433163]
+[node name="SkillSlot5" type="TextureButton" parent="UI/HUD/SkillBar/MarginContainer/HBoxContainer" unique_id=516433163]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="UI/SkillBar/MarginContainer/HBoxContainer/SkillSlot5" unique_id=458667744]
+[node name="ColorRect" type="ColorRect" parent="UI/HUD/SkillBar/MarginContainer/HBoxContainer/SkillSlot5" unique_id=458667744]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -450,11 +493,11 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.21882673, 0.21882673, 0.21882673, 1)
 
-[node name="SkillSlot6" type="TextureButton" parent="UI/SkillBar/MarginContainer/HBoxContainer" unique_id=33168455]
+[node name="SkillSlot6" type="TextureButton" parent="UI/HUD/SkillBar/MarginContainer/HBoxContainer" unique_id=33168455]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="UI/SkillBar/MarginContainer/HBoxContainer/SkillSlot6" unique_id=487500045]
+[node name="ColorRect" type="ColorRect" parent="UI/HUD/SkillBar/MarginContainer/HBoxContainer/SkillSlot6" unique_id=487500045]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -463,11 +506,11 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.21882673, 0.21882673, 0.21882673, 1)
 
-[node name="SkillSlot7" type="TextureButton" parent="UI/SkillBar/MarginContainer/HBoxContainer" unique_id=1343200054]
+[node name="SkillSlot7" type="TextureButton" parent="UI/HUD/SkillBar/MarginContainer/HBoxContainer" unique_id=1343200054]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="UI/SkillBar/MarginContainer/HBoxContainer/SkillSlot7" unique_id=62184847]
+[node name="ColorRect" type="ColorRect" parent="UI/HUD/SkillBar/MarginContainer/HBoxContainer/SkillSlot7" unique_id=62184847]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -476,11 +519,11 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.21882673, 0.21882673, 0.21882673, 1)
 
-[node name="SkillSlot8" type="TextureButton" parent="UI/SkillBar/MarginContainer/HBoxContainer" unique_id=1882387455]
+[node name="SkillSlot8" type="TextureButton" parent="UI/HUD/SkillBar/MarginContainer/HBoxContainer" unique_id=1882387455]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="UI/SkillBar/MarginContainer/HBoxContainer/SkillSlot8" unique_id=1991594712]
+[node name="ColorRect" type="ColorRect" parent="UI/HUD/SkillBar/MarginContainer/HBoxContainer/SkillSlot8" unique_id=1991594712]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -488,17 +531,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.21882673, 0.21882673, 0.21882673, 1)
-
-[node name="HUD" type="Control" parent="UI" unique_id=1068064572]
-custom_minimum_size = Vector2(0, 150)
-layout_mode = 3
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -128.0
-grow_horizontal = 2
-grow_vertical = 0
 
 [node name="HealthBar" type="Control" parent="UI/HUD" unique_id=1789038264]
 layout_mode = 1

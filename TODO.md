@@ -3,5 +3,5 @@
 [] Add fog of war to minimap.
 [] Add actual skills to skill menu.
 [] Add rest of inventory tracking system.
-[] Change mana and health bars to be circular and use radial fills.
+[X] Change mana and health bars to be circular and use radial fills.
 [] Learn level generation and rendering

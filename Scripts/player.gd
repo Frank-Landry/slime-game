@@ -1,16 +1,15 @@
 class_name Player
 extends CharacterBody3D
 
+## Reference to the camera node for adjusting movement direction.
+@onready var camera: Node3D = $CameraRig/Camera3D
 ## Reference to the animation tree node for the player.
 @onready var anim_tree: AnimationTree = $AnimationTree
 @onready var raycast: RayCast3D = $CameraRig/Camera3D/RayCast3D
+@onready var skill_manager: SkillManager = $SkillManager
 @export var inventory_data: InventoryData
-## Tracks the last lean value for adding leaning to our running animation.
-var last_lean := 0.0
-
 ## Determines how fast the player moves
 @export var base_speed := 5.0
-
 @export var max_health : float = 10
 @export var current_health : float = 10
 @export var dmg_multiplier : float = 10
@@ -23,11 +22,11 @@ var last_lean := 0.0
 ## Jump velocity applied when the player jumps.
 const JUMP_VELOCITY = 10
 
-## Reference to the camera node for adjusting movement direction.
-@onready var camera: Node3D = $CameraRig/Camera3D
-
 ## Speed that the player is considered "running".
 const RUN_SPEED = 3.5
+
+## Tracks the last lean value for adding leaning to our running animation.
+var last_lean := 0.0
 
 ## The current state that our player is in.
 var state: BasePlayerState = PlayerStates.IDLE
@@ -40,12 +39,17 @@ var move_input: Vector2 = Vector2.ZERO
 var move_direction: Vector3 = Vector3.ZERO
 
 var current_interaction_target: Object = null
+var hold_timer : float = 0.0
+
 ## Called when the node is added to the scene. We use this to enter the initial state.
 func _ready() -> void:
 	state.enter(self)
 
 func _input(event: InputEvent) -> void:
-	pass
+	if event.is_action_pressed("interact"): # Usually mapped to 'E'
+		if raycast.is_colliding():
+			var collider : Object = raycast.get_collider()
+			print(collider.to_string())
 	#if event.is_action_pressed("interact"): # Usually mapped to 'E'
 		#if raycast.is_colliding():
 			#var collider: Object = raycast.get_collider()
@@ -125,13 +129,18 @@ func turn_to(direction: Vector3) -> void:
 func get_current_speed() -> float:
 	return velocity.length()
 
-
-## Applies velocity based on directional movement input.
-func update_velocity_using_direction(direction: Vector3, speed: float = base_speed) -> void:
+## Returns the player's maximum move speed after skill modifiers.
+func get_move_speed() -> float:
+	if skill_manager:
+		return skill_manager.get_move_speed(base_speed)
+	return base_speed
+	
+func update_velocity_using_direction(direction: Vector3, speed: float = -1.0) -> void:
+	var final_speed: float = get_move_speed() if speed < 0.0 else speed
 	if direction:
-		velocity.x = direction.x * speed
-		velocity.z = direction.z * speed
+		velocity.x = direction.x * final_speed
+		velocity.z = direction.z * final_speed
 		move_and_slide()
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
-		velocity.z = move_toward(velocity.z, 0, speed)
+		velocity.x = move_toward(velocity.x, 0, final_speed)
+		velocity.z = move_toward(velocity.z, 0, final_speed)
